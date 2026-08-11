@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <div class="tela">
+        <nav class="menu-lateral">
+            <h2>M-EVO</h2>
+            <ul>
+                <li><a routerLink="/agendamento">📅  Agendamento</a></li>
+                <li><a routerLink="/atendimento-direto">⚡  Atendimento Direto</a></li>
+                <li><a routerLink="/historico-servico">📋  Histórico de Serviços</a></li>
+                <li><a routerLink="/orcamentos-novos">💰  Orçamentos Disponíveis</a></li>
+                <li><a routerLink="/cadastro-veiculo">🚗  Cadastro de Veículo</a></li>
+                <li><a routerLink="/cadastro-tempo">⏱️  Cadastro de Tempo</a></li>
+                <li><a routerLink="/cadastro-modelo">🏷️  Cadastro de Modelos</a></li>
+                <li><a routerLink="/servicos-prontos">✅  Atendimentos Finalizados</a></li>
+                <li><a routerLink="/teste-veiculo">🔧  Teste de Veículos</a></li>
+            </ul>
+        </nav>
+        <div class="painel-central">
+            <header class="barra-topo">
+                <h2>Atendimento sem Agendamento</h2>
+            </header>
+            <main class="conteudo-principal-pag">
+                <div class="procurar-dados">
+                    <div class="barra-pesquisa-dados">
+                        <input type="text" placeholder="Buscar veículo por placa, modelo ou cliente..." />
+                        <span class="icone-busca">🔍</span>
+                    </div>
+                    <div class="card-veiculo-localizado">
+                        <div class="conteudo-card">
+                            <img src="assets/veiculoNaoLocalizado.png" alt="Nenhum veículo localizado" class="img-carro">
+                            <h1>Nenhum veículo localizado</h1>
+                        </div>
+                    </div>
+                    <button class="abrirOS" [class.encontrado]="veiculoEncontrado">
+                        <h1>Abrir Nova Ordem de Serviço</h1>
+                    </button>
+                    <div class="painel-info-veiculo">
+                        <div class="info-texto-coluna">
+                            <div class="bloco-info">
+                                <h3>Passagens Anteriores:</h3>
+                                <p>Revisões: 0</p>
+                            </div>
+                            <div class="bloco-info">
+                                <h3>Manutenções:</h3>
+                                <p>Motor: 0</p>
+                                <p>Caixa: 0</p>
+                                <p>Elétrica: 0</p>
+                                <p>Pintura: 0</p>                                    
+                                <p>Funilaria: 0</p>
+                            </div>
+                        </div>
+                        <div class="info-imagem-coluna">
+                            <img src="assets/dadosAtendimentoVeiculo.png" alt="Veículo" class="img-carro-demonstracao">
+                        </div>
+                    </div>
+                    <div class="status-veiculo">
+                        <h1>Especificações Técnicas</h1>
+                    </div>
+                    <div class="especificacoes-tecnicas-card">
+                        <div class="especificacoes-coluna">
+                            <div class="bloco-especificacao">
+                                <h3>Modelo:</h3> <p>{{ veiculo.modelo }}</p>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Potência Motor:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Torque Aplicado:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Óleo Motor:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>KM Para Troca de Óleo:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Modelo Caixa:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Óleo Caixa:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>KM Para Troca de Óleo:</h3>
+                            </div>
+                        </div>
+                        <div class="especificacoes-coluna">
+                            <div class="bloco-especificacao">
+                                <h3>Ano Modelo:</h3> <p>{{ veiculo.anoModelo }}</p>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Data de venda:</h3> <p>{{ veiculo.dataVenda }}</p>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Cor:</h3>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Chassi:</h3> <p>{{ veiculo.chassi }}</p>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>N° Motor:</h3> <p>{{ veiculo.numMotor }}</p>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>N° Caixa:</h3> <p>{{ veiculo.numCaixa }}</p>
+                            </div>
+                            <div class="bloco-especificacao">
+                                <h3>Fipe Atual:</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <div class="painel-direito">
+            <h2>Cadastro de Proprietário</h2>
+            <div class="primeira-passagem">
+                <div class="checkbox-grupo">
+                    <input type="checkbox" id="checkPrimeiraPassagem" (change)="toggleFormulario($event)">
+                    <label for="checkPrimeiraPassagem">Primeira Passagem do Cliente</label>
+                </div>
+                <div class="form-cadastro-cliente">
+                    <div class="campo-grupo">
+                        <label>Nome da empresa</label>
+                        <input type="text" placeholder="Digite o nome da empresa..." [disabled]="!isFormularioHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>CNPJ / CPF</label>
+                        <input type="text" placeholder="Digite o CPF ou CNPJ..." [disabled]="!isFormularioHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Endereço</label>
+                        <input type="text" placeholder="Digite o endereço..." [disabled]="!isFormularioHabilitado" />
+                    </div>
+                    <div class="linha-dupla">
+                        <div class="campo-grupo">
+                            <label>Cidade</label>
+                            <input type="text" placeholder="Cidade..." [disabled]="!isFormularioHabilitado" />
+                        </div>
+                        <div class="campo-grupo campo-estado">
+                            <label>Estado</label>
+                            <select [disabled]="!isFormularioHabilitado">
+                                <option value="" disabled selected>UF</option>
+                                <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="linha-dupla">
+                        <div class="campo-grupo">
+                            <label>Telefone para contato</label>
+                            <input type="text" placeholder="(00) 0000-0000" [disabled]="!isFormularioHabilitado" />
+                        </div>
+                        <div class="campo-grupo">
+                            <label>Contato via WhatsApp</label>
+                            <input type="text" placeholder="(00) 00000-0000" [disabled]="!isFormularioHabilitado" />
+                        </div>
+                    </div>
+                    <div class="campo-grupo">
+                        <label>E-mail</label>
+                        <input type="email" placeholder="seu-email@exemplo.com" [disabled]="!isFormularioHabilitado" />
+                    </div>
+                    <button type="button" class="btn-enviar-cadastro" [disabled]="!isFormularioHabilitado">Enviar</button>
+                </div>
+            </div>
+            
+            <h3>Editar Dados do Veículo</h3>
+            <div class="editar-veiculo">
+                <div class="checkbox-grupo">
+                    <input type="checkbox" id="checkAlterarVeiculo" (change)="toggleVeiculo($event)">
+                    <label for="checkAlterarVeiculo">Alterar Dados do Veículo</label>
+                </div>
+                <div class="form-editar-veiculo">
+                    <div class="campo-grupo">
+                        <label>Modelo</label>
+                        <input type="text" placeholder="Digite o modelo..." [(ngModel)]="veiculoTemp.modelo" [disabled]="!isVeiculoHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Ano Modelo</label>
+                        <input type="text" placeholder="Digite o ano modelo..." [(ngModel)]="veiculoTemp.anoModelo" [disabled]="!isVeiculoHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Data de Venda</label>
+                        <input type="text" placeholder="Digite a data de venda..." [(ngModel)]="veiculoTemp.dataVenda" [disabled]="!isVeiculoHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Chassi</label>
+                        <input type="text" placeholder="Digite o chassi..." [(ngModel)]="veiculoTemp.chassi" [disabled]="!isVeiculoHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>N° Motor</label>
+                        <input type="text" placeholder="Digite o número do motor..." [(ngModel)]="veiculoTemp.numMotor" [disabled]="!isVeiculoHabilitado" />
+                    </div>
+                    <div class="campo-grupo">
+                        <label>N° Caixa</label>
+                        <input type="text" placeholder="Digite o número da caixa..." [(ngModel)]="veiculoTemp.numCaixa" [disabled]="!isVeiculoHabilitado" />
+                    </div>
+                    <div class="linha-dupla">
+                        <button type="button" class="btn-salvar-veiculo" (click)="salvarVeiculo()" [disabled]="!isVeiculoHabilitado">Salvar</button>
+                        <button type="button" class="btn-cancelar-veiculo" (click)="cancelarEdicaoVeiculo()" [disabled]="!isVeiculoHabilitado">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

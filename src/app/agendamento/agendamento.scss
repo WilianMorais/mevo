@@ -1,0 +1,664 @@
+.tela {
+    display: flex;
+    direction: ltr;
+    flex-direction: row;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.menu-lateral {
+    background-color: #4a4a4a;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    h2 {
+        color: #b0b0b0;
+        font-size: 20px;
+        font-family: sans-serif;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        li {
+            a {
+                color: #b0b0b0;
+                text-decoration: none;
+                font-family: sans-serif;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 8px;
+                border-radius: 4px;
+                transition: background-color 0.2s, color 0.2s;
+
+                &:hover {
+                    background-color: rgba(176, 176, 176, 0.1);
+                    color: #b0b0b0;
+                }
+            }
+        }
+    }
+}
+
+.painel-direito {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    height: 100vh;
+    width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #dcdfe3; 
+}
+
+.barra-topo {
+    background-color: transparent;
+    padding: 0 15px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    h2 {
+        margin: 0;
+        color: #4a4a4a;
+        font-size: 18px;
+        font-family: sans-serif;
+        font-weight: 500;
+    }
+}
+
+.conteudo-principal-pag {
+    padding: 10px 15px 15px 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    background-color: #dcdfe3;
+    box-sizing: border-box;
+    height: 0;
+}
+
+.agendaDiaria {
+    display: flex;
+    flex-direction: column;
+    background-color: #e5e8ec;
+    width: 70%;
+    flex-shrink: 0;
+    height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #d0d5dd;
+}
+
+.linhaOrganizada {
+    display: grid;
+    gap: 1px;
+    background-color: #d0d5dd;
+    width: 100%;
+    flex-shrink: 0;
+    align-items: center;
+    box-sizing: border-box;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.data {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 42px;
+    background-color: #d8dadf;
+    color: #4a4a4a;
+    font-family: sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    box-sizing: border-box;
+    
+    span { 
+        line-height: 1.2; 
+    }
+}
+
+.card-consultor {
+    background-color: #d8dadf;
+    color: #4a4a4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.corpo-agenda {
+    display: grid;
+    grid-auto-rows: 28px;
+    gap: 1px;
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 100%;
+    box-sizing: border-box;
+    width: 100%;
+    background-color: #d0d5dd;
+    border-radius: 4px;
+
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+
+    &::-webkit-scrollbar {
+        display: none; 
+    }
+}
+
+.card-horario {
+    background-color: #eceff3; 
+    color: #4a4a4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-family: sans-serif;
+    font-size: 11px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.card-agendamento {
+    background-color: #e5e8ec; 
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 11px;
+    color: #4a4a4a;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.15s;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+
+    &:hover {
+        background-color: #d8dadf;
+    }
+
+    &.agendado {
+        background-color: rgba(33, 150, 243, 0.15);
+        color: #1565c0;
+        font-weight: bold;
+        border-left: 3px solid #2196f3;
+    }
+
+    &.naoCompareceu {
+        background-color: rgba(244, 67, 54, 0.15);
+        color: #c62828;
+        font-weight: bold;
+        border-left: 3px solid #f44336;
+    }
+
+    &.recebido {
+        background-color: rgba(158, 158, 158, 0.18);
+        color: #424242;
+        font-weight: bold;
+        border-left: 3px solid #7a7a7a;
+    }
+
+    &.osAberta {
+        background-color: rgba(158, 158, 158, 0.25);
+        color: #37474f;
+        font-weight: bold;
+        border-left: 3px solid #4a4a4a;
+    }
+
+    &.finalizado {
+        background-color: rgba(76, 175, 80, 0.15);
+        color: #2e7d32;
+        font-weight: bold;
+        border-left: 3px solid #4caf50;
+    }
+}
+
+.datas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: transparent;
+    height: 100%;
+    width: 30%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.calendario {
+    display: flex;
+    flex-direction: column;
+    background-color: #e5e8ec; // Cinza suave substituindo o branco
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #d0d5dd;
+}
+
+.calendario-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent;
+    height: 32px;
+    padding: 0 5px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.trocar-mes {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: #4a4a4a;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+
+    &:hover {
+        background-color: #d8dadf;
+    }
+}
+
+.mes-ano {
+    color: #4a4a4a;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: 20px repeat(6, 26px);
+    gap: 2px;
+    background-color: transparent;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.dia-semana {
+    color: #7a7a7a;
+    font-family: sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 11px;
+    color: #4a4a4a;
+    background-color: transparent;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+
+    &:hover {
+        background-color: #d8dadf;
+    }
+}
+
+.outro-mes {
+    color: #9a9a9a; 
+}
+
+.selecionado {
+    font-weight: bold;
+    color: #ffffff !important;
+    background-color: #4a4a4a !important;
+    border-radius: 4px !important;
+}
+
+.legendaAtendimento {
+    display: flex;
+    flex-direction: column;
+    background-color: #e5e8ec; // Cinza suave substituindo o branco
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #d0d5dd;
+
+    h3 {
+        color: #4a4a4a;
+        font-size: 12px;
+        margin-bottom: 8px;
+        font-family: sans-serif;
+    }
+}
+
+.legVeicAgendado {
+    display: flex;
+    margin-top: 4px;
+    flex-direction: column;
+    background-color: rgba(33, 150, 243, 0.12);
+    border: 1px solid #b0c4de;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    color: #1565c0;
+    font-size: 10px;
+    font-family: sans-serif;
+    font-weight: bold;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+    gap: 4px;
+    flex-direction: row;
+}
+
+.legVeicNaoVeio {
+    display: flex;
+    margin-top: 4px;
+    flex-direction: column;
+    background-color: rgba(244, 67, 54, 0.12);
+    border: 1px solid #f5c6cb;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    color: #c62828;
+    font-size: 10px;
+    font-family: sans-serif;
+    font-weight: bold;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+    gap: 4px;
+    flex-direction: row;
+}
+
+.legVeicRecebido, .legOsAberta {
+    display: flex;
+    margin-top: 4px;
+    flex-direction: column;
+    background-color: rgba(158, 158, 158, 0.15);
+    border: 1px solid #d6d8db;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    color: #37474f;
+    font-size: 10px;
+    font-family: sans-serif;
+    font-weight: bold;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+    gap: 4px;
+    flex-direction: row;
+}
+
+.legFinalizado {
+    display: flex;
+    margin-top: 4px;
+    flex-direction: column;
+    background-color: rgba(76, 175, 80, 0.12);
+    border: 1px solid #c3e6cb;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    color: #2e7d32;
+    font-size: 10px;
+    font-family: sans-serif;
+    font-weight: bold;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+    gap: 4px;
+    flex-direction: row;
+}
+
+.veiculoAgendado {
+    display: flex;
+    flex-direction: column;
+    background-color: #e5e8ec; 
+    box-sizing: border-box;
+    width: 100%;
+    flex-grow: 1;
+    padding: 10px;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #d0d5dd;
+
+    h3 {
+        color: #4a4a4a;
+        font-size: 12px;
+        margin-bottom: 5px;
+        font-family: sans-serif;
+    }
+
+    div {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 4px;
+        background-color: #e5e8ec; 
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-conteudo {
+    background-color: #e5e8ec;
+    padding: 24px;
+    width: 650px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    font-family: sans-serif;
+    border-radius: 6px;
+    border: 1px solid #d0d5dd;
+
+    label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: #4a4a4a;
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        border: 1px solid #b5b9c0;
+        font-size: 13px;
+        border-radius: 4px;
+        background-color: #eceff3;
+        color: #4a4a4a;
+    }
+
+    textarea {
+        resize: vertical;
+        height: 70px;
+    }
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+
+    h3 {
+        color: #4a4a4a;
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .btn-fechar-topo {
+        background: none;
+        border: none;
+        font-size: 20px;
+        font-weight: bold;
+        color: #4a4a4a;
+        cursor: pointer;
+        padding: 0 4px;
+        line-height: 1;
+        border-radius: 4px;
+    }
+}
+
+.primeira-passagem-container {
+    margin-top: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #4a4a4a;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    .checkbox-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-weight: normal;
+        white-space: nowrap;
+        width: auto;
+    }
+}
+
+.linha-dupla {
+    display: flex;
+    gap: 10px;
+
+    > div {
+        flex: 1;
+    }
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #4a4a4a;
+    background-color: #d8dadf;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    border: 1px solid #d0d5dd;
+}
+
+.modal-botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    button {
+        border: none;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: bold;
+        border-radius: 4px;
+    }
+
+    .btn-confirmar {
+        background-color: #4caf50;
+        color: #ffffff;
+    }
+
+    .btn-editar {
+        background-color: #2196f3;
+        color: #ffffff;
+    }
+
+    .btn-abrir-os {
+        background-color: #3f51b5;
+        color: #ffffff;
+    }
+
+    .btn-pre-os {
+        background-color: #ff9800;
+        color: #ffffff;
+    }
+
+    .btn-remover {
+        background-color: #f44336;
+        color: #ffffff;
+    }
+}
+
+@media (max-width: 768px) {
+    .tela {
+        flex-direction: column !important;
+    }
+
+    .painel-direito {
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto;
+    }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <div class="tela">
+        <nav class="menu-lateral">
+            <h2>M-EVO</h2>
+            <ul>
+                <li><a routerLink="/agendamento">📅  Agendamento</a></li>
+                <li><a routerLink="/atendimento-direto">⚡  Atendimento Direto</a></li>
+                <li><a routerLink="/historico-servico">📋  Histórico de Serviços</a></li>
+                <li><a routerLink="/orcamentos-novos">💰  Orçamentos Disponíveis</a></li>
+                <li><a routerLink="/cadastro-veiculo">🚗  Cadastro de Veículo</a></li>
+                <li><a routerLink="/cadastro-tempo">⏱️  Cadastro de Tempo</a></li>
+                <li><a routerLink="/cadastro-modelo">🏷️  Cadastro de Modelos</a></li>
+                <li><a routerLink="/servicos-prontos">✅  Atendimentos Finalizados</a></li>
+                <li><a routerLink="/teste-veiculo">🔧  Teste de Veículos</a></li>
+            </ul>
+        </nav>
+        <div class="painel-direito">
+            <header class="barra-topo">
+                <h2>Agenda Diária</h2>
+            </header>
+            <main class="conteudo-principal-pag">
+                <div class="agendaDiaria">
+                    <div class="linhaOrganizada"
+                         [style.grid-template-columns]="'55px repeat(' + consultores.length + ', 1fr)'">
+                        <div class="data">
+                            <span>{{ dataAtual | date:'dd/MM' }}</span>
+                            <span>Horário</span>
+                        </div>
+                        @for (consultor of consultores; track consultor.nome) {
+                            <div class="card-consultor">{{ consultor.nome }}</div>
+                        }
+                    </div>
+                    <div class="corpo-agenda"
+                         [style.grid-template-columns]="'55px repeat(' + consultores.length + ', 1fr)'">
+                        @for (horario of horariosLista; track horario) {
+                            <div class="card-horario">{{ horario }}</div>
+                            @for (consultor of consultores; track consultor.nome) {
+                                <div class="card-agendamento"
+                                     (click)="abrirModal(horario, consultor)">
+                                    @if (temAgendamento(horario, consultor.nome)) {
+                                        <span>{{ getAgendamento(horario, consultor.nome).texto }}</span>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="datas">
+                    <div class="calendario">
+                        <div class="calendario-topo">
+                            <button class="trocar-mes" (click)="mesAnterior()">&lt;</button>
+                            <span class="mes-ano">{{ mesAnoTexto }}</span>
+                            <button class="trocar-mes" (click)="mesSeguinte()">&gt;</button>
+                        </div>
+                        <div class="calendario-grid">
+                            @for (diaSemana of diasSemana; track diaSemana) {
+                                <span class="dia-semana">{{ diaSemana }}</span>
+                            }
+                            @for (item of diasCalendario; track item.dataObj) {
+                                <span
+                                    class="dia"
+                                    [class.outro-mes]="!item.mesAtual"
+                                    [class.selecionado]="isDiaSelecionado(item.dataObj)"
+                                    (click)="selecionarData(item.dataObj)">
+                                    {{ item.numero < 10 ? '0' + item.numero : item.numero }}
+                                </span>
+                            }
+                        </div>
+                    </div>
+                    <div class="legendaAtendimento">
+                        <h3>Legenda de Agendamento</h3>
+                        <div class="legVeicAgendado">
+                            <span></span>VEÍCULO AGENDADO
+                        </div>
+                        <div class="legVeicNaoVeio">
+                            <span></span>  VEÍCULO NÃO COMPARECEU
+                        </div>
+                        <div class="legOsAberta">
+                            <span></span> ORDEM DE SERVIÇO ABERTA
+                        </div>
+                        <div class="legFinalizado">
+                            <span></span> ATENDIMENTO FINALIZADO
+                        </div>
+                    </div>
+                    <div class="veiculoAgendado">
+                        <h3>Veículo Agendado</h3>
+                        <div>
+                            <img src="">
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    @if (mostrarModal) {
+        <div class="modal-overlay" (click)="fecharModal()">
+            <div class="modal-conteudo" (click)="$event.stopPropagation()">
+                <div class="modal-cabecalho">
+                    <h3>Atendimento</h3>
+                    <button class="btn-fechar-topo" (click)="fecharModal()">×</button>
+                </div>
+
+                <div class="modal-info">
+                    <span><strong>Data:</strong> {{ dataAtual | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Horário:</strong> {{ horarioSelecionado }}</span>
+                    <span><strong>Consultor:</strong> {{ consultorSelecionado?.nome }}</span>
+                </div>
+
+                <label>Veículo / Placa</label>
+                <input type="text" [(ngModel)]="formPlaca" placeholder="***-0A00" (blur)="buscarDadosVeiculo()">
+
+                <div class="linha-dupla">
+                    <div>
+                        <label>KM do Veículo</label>
+                        <input type="text" [(ngModel)]="formKm" placeholder="Ex: 50000">
+                    </div>
+                    <div>
+                        <label>Horas do Motor</label>
+                        <input type="text" [(ngModel)]="formHorasMotor" placeholder="Ex: 120h">
+                    </div>
+                </div>
+
+                <div class="primeira-passagem-container">
+                    <label class="checkbox-label">
+                        <input type="checkbox" [(ngModel)]="primeiraPassagem"> Veículo de primeira passagem (cadastro rápido)
+                    </label>
+                </div>
+
+                @if (!primeiraPassagem) {
+                    <label>Proprietário</label>
+                    <input type="text" [(ngModel)]="formProprietario" placeholder="Nome do Proprietário" readonly>
+
+                    <label>Modelo do Veículo</label>
+                    <input type="text" [(ngModel)]="formModelo" placeholder="Modelo" readonly>
+
+                    <label>Chassi / Cor</label>
+                    <div class="linha-dupla">
+                        <input type="text" [(ngModel)]="formChassi" placeholder="Chassi" readonly>
+                        <input type="text" [(ngModel)]="formCor" placeholder="Cor" readonly>
+                    </div>
+                }
+
+                <label>Solicitação do Cliente / Descrição</label>
+                <textarea [(ngModel)]="formDescricao" placeholder="Descreva o que deve ser feito..."></textarea>
+
+                <div class="modal-botoes">
+                    @if (temAgendamento(horarioSelecionado, consultorSelecionado?.nome || '')) {
+                        <button class="btn-editar" (click)="editarInformacoes()">Editar informações</button>
+                        <button class="btn-abrir-os" (click)="abrirOS()">Abrir OS</button>
+                        <button class="btn-pre-os" (click)="preOS()">Pré-OS</button>
+                    }
+                    <button class="btn-confirmar" (click)="confirmarAgendamento()">Confirmar</button>
+                    @if (temAgendamento(horarioSelecionado, consultorSelecionado?.nome || '')) {
+                        <button class="btn-remover" (click)="removerAgendamento()">Remover</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</body>
+</html>
